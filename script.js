@@ -374,9 +374,34 @@ function switchTab(targetId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function closeMobileMenu() {
+    const navbar = document.getElementById('mainNavbar');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    if (navbar && navbar.classList.contains('menu-open')) {
+        navbar.classList.remove('menu-open');
+        if (hamburgerBtn) {
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+            hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+    }
+}
+
+const hamburgerBtnEl = document.getElementById('hamburgerBtn');
+if (hamburgerBtnEl) {
+    hamburgerBtnEl.addEventListener('click', () => {
+        const navbar = document.getElementById('mainNavbar');
+        const isOpen = navbar.classList.toggle('menu-open');
+        hamburgerBtnEl.setAttribute('aria-expanded', String(isOpen));
+        hamburgerBtnEl.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+    });
+}
+
 document.querySelectorAll('.nav-item').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
+        closeMobileMenu();
         switchTab(link.getAttribute('data-target'));
     });
 });
