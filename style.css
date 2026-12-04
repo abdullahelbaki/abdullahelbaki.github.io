@@ -1257,6 +1257,11 @@ body.is-owner [data-editable]:focus {
         padding-bottom: 3px;
     }
 
+    /* Hide Blueprint Hero on Mobile */
+    .blueprint-hero {
+        display: none;
+    }
+
     /* Compact Footer for Mobile */
     .site-footer {
         margin-top: 40px;
